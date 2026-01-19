@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Prep Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <h2>Exam Prep Platform 🚀</h2>
+    <button class="btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="card">
+      <h2>Login</h2>
+      <p>Enter your name to start learning.</p>
+      <input type="text" id="username" placeholder="Your Name" />
+      <button class="btn primary" onclick="login()">Start</button>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
+      <h2>Welcome, <span id="userDisplay"></span> 👋</h2>
+      <p class="muted">Choose a subject and take a quiz.</p>
+
+      <div class="grid">
+        <div class="subject-card" onclick="openQuiz('HTML')">HTML</div>
+        <div class="subject-card" onclick="openQuiz('CSS')">CSS</div>
+        <div class="subject-card" onclick="openQuiz('JavaScript')">JavaScript</div>
+      </div>
+
+      <div class="score-card">
+        <h3>Your Score Tracker</h3>
+        <p>Total Quizzes Taken: <span id="totalTaken">0</span></p>
+        <p>Total Correct Answers: <span id="totalCorrect">0</span></p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizSection" class="hidden card">
+      <h2 id="quizTitle">Quiz</h2>
+      <p class="muted" id="questionText"></p>
+
+      <div id="options" class="options"></div>
+
+      <div class="quiz-actions">
+        <button class="btn" onclick="backToDashboard()">Back</button>
+        <button class="btn primary" onclick="nextQuestion()">Next</button>
+      </div>
+
+      <p class="muted" id="progress"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
